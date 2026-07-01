@@ -5,7 +5,12 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.dds.discipline.ui.screens.HomeScreen
+import com.dds.discipline.ui.screens.InstalledAppsScreen
+import com.dds.discipline.ui.screens.MonitoredAppsScreen
+import com.dds.discipline.viewmodel.HomeViewModel
+import com.dds.discipline.viewmodel.InstalledAppsViewModel
 
 /**
  * Root navigation graph for the Digital Discipline System.
@@ -28,6 +33,20 @@ fun NavGraph(
         composable(route = Screen.Home.route) {
             HomeScreen(navController = navController)
         }
+        composable(route = Screen.InstalledApps.route) {
+            val viewModel: InstalledAppsViewModel = viewModel()
+            InstalledAppsScreen(
+                navController = navController,
+                viewModel = viewModel
+            )
+        }
+        composable(route = Screen.MonitoredApps.route) {
+            val viewModel: HomeViewModel = viewModel()
+            MonitoredAppsScreen(
+                navController = navController,
+                viewModel = viewModel
+            )
+        }
     }
 }
 
@@ -45,4 +64,6 @@ fun NavGraph(
  */
 sealed class Screen(val route: String) {
     data object Home : Screen("home")
+    data object InstalledApps : Screen("installed_apps")
+    data object MonitoredApps : Screen("monitored_apps")
 }

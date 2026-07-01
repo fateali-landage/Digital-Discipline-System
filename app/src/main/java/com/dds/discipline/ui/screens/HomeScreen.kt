@@ -51,6 +51,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.dds.discipline.ui.navigation.Screen
 import com.dds.discipline.ui.theme.DigitalDisciplineSystemTheme
 import com.dds.discipline.utils.PermissionUtils
 
@@ -174,7 +175,7 @@ fun HomeScreen(navController: NavController) {
                     enter = fadeIn() + slideInVertically(),
                     exit = fadeOut()
                 ) {
-                    ContinueButton(onClick = { /* No-op — Sprint 1 */ })
+                    ContinueButton(onClick = { navController.navigate(Screen.InstalledApps.route) })
                 }
             }
         }
